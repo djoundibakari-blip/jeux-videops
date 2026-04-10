@@ -1,0 +1,49 @@
+on: push
+jobs:
+  SpaceWord:
+    runs-on: ubuntu:latest
+    steps: 
+      - name: Run linters
+        uses: wearerequired/lint-action@v2 
+        with:
+          prettier: true
+
+  
+
+  SpaceInvaders:
+    runs-on: ubuntu:latest
+    steps:
+      - name: Run linters
+        uses: wearerequired/lint-action@v2
+        with:
+          prettier: true
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Audit live URL
+      uses: jakejarvis/lighthouse-action@master
+      with:
+        url: 'https://jarv.is/'
+    - name: Upload results as an artifact
+      uses: actions/upload-artifact@master
+      with:
+        name: report
+        path: './report'
+
+
+
+  build:
+    runs-on: ubuntu:latest
+    steps:
+    - name: Gen Versioning Data
+      id: versioning
+      uses: Soumeh/Auto-Versioning@main
+
+  
+  scan:
+    runs-on: ubuntu:latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
