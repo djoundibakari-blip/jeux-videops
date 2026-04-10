@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  setup-and-test:
+  ci-pipeline:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,7 +29,7 @@ jobs:
       - name: List repository files
         run: ls -la
         
-      - name: Run ESLint
+      - name: Run ESLint (Google Style Guide)
         run: npm run eslint:check
         
       - name: Run unit tests
@@ -47,25 +47,4 @@ jobs:
           file: ./coverage/lcov.info
           flags: unittests
           name: codecov-umbrella
-
-  google-style-check:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-          cache: 'npm'
-          
-      - name: Install dependencies
-        run: npm install
-        
-      - name: Check Google JavaScript Style Guide
-        run: npm run eslint:check
-        
-      - name: Display ESLint results
-        run: |
-          echo "ESLint check completed. Any violations will cause the build to fail."
+        continue-on-error: true
