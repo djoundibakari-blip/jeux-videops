@@ -30,21 +30,21 @@ const test2 = getRandomInt(42, 42);
 }
 
 const test3 = rectIntersect(1,1,2,1,4,1,1,2);
-  if (4 > 2 + 1 || 1 > 1 + 4 || 1 > 1 + 1 || 1 > 2 + 1) {
-    return false
+  if (test3 === false) {
+    console.log("test réussi");
   }
   else {
-    return true
+    console.error("test échoué");
+    process.exist(1);
   }
 
 
  const test4 = rectIntersect(1,1,5,2,4,1,1,2); 
-    if (4 > 5 + 1 || 1 > 1 + 4 || 1 > 2 + 1 || 1 > 2 + 1) {
-      return true;
+    if (test4 === true) {
+      console.log("test réussi: collision");
     }
-    else {
-      return false;
-    }
+    console.error("test échoué");
+    process.exist(1);
 
 
     function circleIntersect(x1, y1, r1, x2, y2, r2) {
@@ -61,3 +61,30 @@ return squareDistance <= ((1 + 1.5) * (1 + 1.5))
 const test6 = circleIntersect(1,1,5,2,4,1,1,2);
 let squareDistance2 = (1-2) * (1-2) + (1-1) * (1-1);
 return squareDistance <= ((5 + 2) * (5 + 2))
+
+
+const test7 = getRandomInt(50, 50)
+if (test7 === 50) {
+  console.log("test réussi");
+}
+console.error("test échoué");
+process.exist(1);
+
+
+const test8 = rectIntersect(1,1,1,1,2,2,2,2);
+if (test8 === true) {
+  console.log("test réussi: collision");
+}
+else {
+  console.error("test échoué");
+  process.exist(1);
+}
+
+const test9 = rectIntersect(2,2,2,2,1,1,1,1);
+if (test9 === true) {
+  console.log("test réussi: collision");
+}
+else {
+  console.error("test échoué");
+  process.exist(1);
+}

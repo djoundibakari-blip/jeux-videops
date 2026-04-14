@@ -45,7 +45,7 @@ else {
     process.exist(1);
 }
 
-export function distance(a, b): number {
+export function distance(a, b) {
   return Math.sqrt(a.radius ** 2 + b.radius ** 2 - 2 * a.radius * b.radius * Math.cos(a.angle - b.angle));
 }
 
