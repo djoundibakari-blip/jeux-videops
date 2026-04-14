@@ -49,4 +49,52 @@ export function distance(a, b): number {
   return Math.sqrt(a.radius ** 2 + b.radius ** 2 - 2 * a.radius * b.radius * Math.cos(a.angle - b.angle));
 }
 
-const test5 = distancee({ angle: 5, radius: 50 },{ angle: 10, radius: 100 })
+const test5 = distance({ angle: 5, radius: 50 },{ angle: 10, radius: 100 })
+
+
+const test6 = clamp(5, 5, 5)
+if (test6 === 5) {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exist(1);
+}
+
+
+const test7 = lerp(1, 1, 1);
+if (test7 === 1) {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exist(1);
+}
+
+const test8 = lerp(100, 3, -60);
+if (test8 === 5920) {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exist(1);
+}
+
+const test9 = clamp(0, 0, 0);
+
+if (test9 === 0) {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exist(1);
+}
+
+const test10 = clamp(-5, 100, -13);
+if (test10 === -5) {
+    console.log("test réussi")
+}
+else {
+    console.error("test échoué");
+    process.exist(1);
+}

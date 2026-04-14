@@ -1,8 +1,13 @@
-on: push, pull_request, workflow_dispatch
+on: 
+  push:
+  pull_request:
+  workflow_dispatch:
 jobs:
   SpaceWord:
     runs-on: ubuntu:latest
     steps: 
+      - name: Run tests
+        run: node tests/spaceword-test.js
       - name: Run linters
         uses: wearerequired/lint-action@v2 
         with:
@@ -14,7 +19,7 @@ jobs:
     runs-on: ubuntu:latest
     steps:
       - name: Run tests
-        run: getRandomInt(-42, 42) < 43 = true
+        run: node tests/spaceinvaders-test.js
       - name: Run linters
         uses: wearerequired/lint-action@v2
         with:
@@ -45,8 +50,9 @@ jobs:
   
   scan:
     runs-on: ubuntu:latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
     steps:
-      permissions:
-        contents: read
-        issues: write
-        pull-requests: write
+      - uses: actions/checkout@v4
