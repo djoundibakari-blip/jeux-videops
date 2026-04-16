@@ -35,7 +35,7 @@ const test3 = rectIntersect(1,1,2,1,4,1,1,2);
   }
   else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
   }
 
 
@@ -44,7 +44,7 @@ const test3 = rectIntersect(1,1,2,1,4,1,1,2);
       console.log("test réussi: collision");
     }
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 
 
     function circleIntersect(x1, y1, r1, x2, y2, r2) {
@@ -68,7 +68,7 @@ if (test7 === 50) {
   console.log("test réussi");
 }
 console.error("test échoué");
-process.exist(1);
+process.exit(1);
 
 
 const test8 = rectIntersect(1,1,1,1,2,2,2,2);
@@ -77,7 +77,7 @@ if (test8 === true) {
 }
 else {
   console.error("test échoué");
-  process.exist(1);
+  process.exit(1);
 }
 
 const test9 = rectIntersect(2,2,2,2,1,1,1,1);
@@ -86,5 +86,42 @@ if (test9 === true) {
 }
 else {
   console.error("test échoué");
-  process.exist(1);
+  process.exit(1);
+}
+
+function timeToString(time) {
+    //TODO - Entendi nada não mas tamo ai - https://tinloof.com/blog/how-to-build-a-stopwatch-with-html-css-js-react-part-2/
+    let diffInHrs = time / 3600000;
+    let hh = Math.floor(diffInHrs);
+
+    let diffInMin = (diffInHrs - hh) * 60;
+    let mm = Math.floor(diffInMin);
+
+    let diffInSec = (diffInMin - mm) * 60;
+    let ss = Math.floor(diffInSec);
+
+    let diffInMs = (diffInSec - ss) * 100;
+    let ms = Math.floor(diffInMs);
+
+    let formattedMM = mm.toString().padStart(2, "0");
+    let formattedSS = ss.toString().padStart(2, "0");
+    let formattedMS = ms.toString().padStart(2, "0");
+
+    return `${formattedMM}:${formattedSS}:${formattedMS}`;
+}
+
+const test10 = timeToString(123456789);
+if (test10 === "17:36:78") {
+  console.log("test réussi");
+} else {
+  console.error("test échoué");
+  process.exit(1)
+}
+
+const test11 = timeToString("toto");
+if (test11 === "NaN:NaN:NaN") {
+  console.log("test réussi");
+}
+else {
+  console.error("test échoué");
 }

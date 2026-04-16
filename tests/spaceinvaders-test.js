@@ -42,7 +42,7 @@ if (test4 === -107) {
 }
 else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 }
 
 export function distance(a, b) {
@@ -58,7 +58,7 @@ if (test6 === 5) {
 }
 else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 }
 
 
@@ -68,7 +68,7 @@ if (test7 === 1) {
 }
 else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 }
 
 const test8 = lerp(100, 3, -60);
@@ -77,7 +77,7 @@ if (test8 === 5920) {
 }
 else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 }
 
 const test9 = clamp(0, 0, 0);
@@ -87,7 +87,7 @@ if (test9 === 0) {
 }
 else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 }
 
 const test10 = clamp(-5, 100, -13);
@@ -96,5 +96,5 @@ if (test10 === -5) {
 }
 else {
     console.error("test échoué");
-    process.exist(1);
+    process.exit(1);
 }
