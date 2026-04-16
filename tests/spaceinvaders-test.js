@@ -98,3 +98,65 @@ else {
     console.error("test échoué");
     process.exit(1);
 }
+
+export function toVector(polarVector) {
+  return {
+    x: polarVector.radius * Math.cos(polarVector.angle),
+    y: polarVector.radius * Math.sin(polarVector.angle)
+  };
+}
+
+const test11 = toVector({ angle: 5, radius: 50 },{ angle: 10, radius: 100 });
+if (test11 === "{x: 14.183109273161312, y: -47.946213733156924}") {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exit(1);
+}
+
+const test12 = distance({ angle: 5, radius: 50 },{ angle: -10, radius: 100 });
+
+if (test12 === 141.76346189546945) {
+    console.log("test réussi")
+}
+else {
+    console.error("test échoué");
+    process.exit(1);
+}
+
+export function normalize(vector: Vector) {
+  const mag = magnitude(vector);
+  return {
+    x: mag ? vector.x / mag : 0,
+    y: mag ? vector.y / mag : 0
+  };
+}
+
+test13 = normalize({ x: 5, y: 50 });
+if (test13 === {x: 0.09950371902099892,y: 0.9950371902099892}) {
+    console.log("test réussi");
+}
+console.error("test échoué");
+process.exit(1);
+
+
+export function dot(a: Vector, b: Vector) {
+  return a.x * b.x + a.y * b.y;
+}
+
+const test14 = dot({ x: 5, y: 50 },{ x: 10, y: 100 });
+if (test14 === 5050) {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exit(1);
+}
+
+const test15 = add({ x: 5, y: 50 },{ x: 10, y: 100 });
+if (test15 === {x: 15,y: 150}) {
+    console.log("test réussi");
+}
+console.error("test échoué");
+process.exit(1);
