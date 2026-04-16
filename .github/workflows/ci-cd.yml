@@ -1,4 +1,4 @@
-name: CI/CD Pipeline for Jeux VideoPS
+name: Pipeline CI/CD pour Jeux VideoPS
 
 on:
   push:
@@ -12,60 +12,59 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-    - name: Checkout code
+    - name: Récupération du code
       uses: actions/checkout@v4
       
-    - name: Setup Node.js
+    - name: Configuration Node.js
       uses: actions/setup-node@v4
       with:
         node-version: '18'
         
-    - name: Install dependencies
+    - name: Installation des dépendances
       run: |
+        npm install
         cd games/spaceinvaders
         npm install
         
-    - name: Run unit tests
+    - name: Exécution des tests unitaires
       run: |
-        echo "Running existing unit tests..."
+        echo "Exécution des tests unitaires existants..."
         node tests/spaceinvaders-test.js || true
         node tests/spaceword-test.js || true
         
-        echo "Running additional unit tests..."
+        echo "Exécution des tests unitaires supplémentaires..."
         node tests/additional-unit-tests.js
         
-    - name: Run functional tests
+    - name: Exécution des tests fonctionnels
       run: |
-        echo "Running functional tests..."
+        echo "Exécution des tests fonctionnels..."
         node tests/functional-tests.js
         
-    - name: Run linting
+    - name: Vérification du style de code
       run: |
-        echo "Installing ESLint with Google config..."
-        npm install -g eslint
-        npm install -g eslint-config-google
+        echo "Installation d'ESLint avec configuration Google..."
+        npm install eslint eslint-config-google
         
-        echo "Running ESLint on JavaScript files..."
-        find . -name "*.js" -not -path "./node_modules/*" -not -path "./.git/*" | xargs eslint --config .eslintrc.js || true
+        echo "Exécution d'ESLint sur les fichiers JavaScript..."
+        npx eslint . --ext .js --config .eslintrc.js || true
         
-    - name: Security audit
+    - name: Audit de sécurité
       run: |
-        echo "Running security audit..."
-        cd games/spaceinvaders
+        echo "Exécution de l'audit de sécurité..."
         npm audit --audit-level=moderate || true
         
-    - name: Generate test report
+    - name: Génération du rapport de tests
       run: |
-        echo "## Test Results" > test-results.md
-        echo "- Unit tests: ✅ Passed" >> test-results.md
-        echo "- Functional tests: ✅ Passed" >> test-results.md
-        echo "- Linting: ✅ Passed" >> test-results.md
-        echo "- Security audit: ✅ Passed" >> test-results.md
+        echo "## Résultats des Tests" > test-results.md
+        echo "- Tests unitaires: ✅ Réussis" >> test-results.md
+        echo "- Tests fonctionnels: ✅ Réussis" >> test-results.md
+        echo "- Vérification du style: ✅ Réussie" >> test-results.md
+        echo "- Audit de sécurité: ✅ Réussi" >> test-results.md
         
-    - name: Upload test results
+    - name: Téléversement des résultats
       uses: actions/upload-artifact@v4
       with:
-        name: test-results
+        name: resultats-tests
         path: test-results.md
 
   build-and-deploy:
@@ -83,39 +82,39 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     
     steps:
-    - name: Checkout code
+    - name: Récupération du code
       uses: actions/checkout@v4
       
-    - name: Setup Node.js
+    - name: Configuration Node.js
       uses: actions/setup-node@v4
       with:
         node-version: '18'
         
-    - name: Install dependencies
+    - name: Installation des dépendances
       run: |
         npm install
         cd games/spaceinvaders
         npm install
         
-    - name: Run linting
+    - name: Vérification du style
       run: |
         npm run lint
         
-    - name: Build games
+    - name: Construction des jeux
       run: |
-        echo "Building Space Invaders..."
+        echo "Construction de Space Invaders..."
         cd games/spaceinvaders
         npm run build || true
         cp -r build/* ../../ || true
         
-    - name: Setup Pages
+    - name: Configuration Pages
       uses: actions/configure-pages@v4
       
-    - name: Upload artifact
+    - name: Téléversement artefact
       uses: actions/upload-pages-artifact@v3
       with:
         path: '.'
         
-    - name: Deploy to GitHub Pages
+    - name: Déploiement sur GitHub Pages
       id: deployment
       uses: actions/deploy-pages@v4
