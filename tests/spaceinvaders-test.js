@@ -125,7 +125,7 @@ else {
     process.exit(1);
 }
 
-export function normalize(vector: Vector) {
+export function normalize(vector) {
   const mag = magnitude(vector);
   return {
     x: mag ? vector.x / mag : 0,
@@ -134,14 +134,14 @@ export function normalize(vector: Vector) {
 }
 
 test13 = normalize({ x: 5, y: 50 });
-if (test13 === {x: 0.09950371902099892,y: 0.9950371902099892}) {
+if (test13.x ===  0.09950371902099892 && test13.y === 0.9950371902099892) {
     console.log("test réussi");
 }
 console.error("test échoué");
 process.exit(1);
 
 
-export function dot(a: Vector, b: Vector) {
+export function dot(a, b) {
   return a.x * b.x + a.y * b.y;
 }
 
@@ -155,7 +155,7 @@ else {
 }
 
 const test15 = add({ x: 5, y: 50 },{ x: 10, y: 100 });
-if (test15 === {x: 15,y: 150}) {
+if (test15.x === 15 && test15.y === 150) {
     console.log("test réussi");
 }
 console.error("test échoué");
@@ -170,7 +170,7 @@ export function subtract(a, b) {
 }$
 
 const test16 = subtract({ x: 5, y: 50 },{ x: 10, y: 100 });
-if (test16 === {x: -5,y: -50}) {
+if (test16.x ===  -5 && test16.y === -50) {
     console.log("test réussi");
 }
 else {
