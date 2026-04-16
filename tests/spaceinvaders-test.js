@@ -160,3 +160,20 @@ if (test15 === {x: 15,y: 150}) {
 }
 console.error("test échoué");
 process.exit(1);
+
+
+export function subtract(a, b) {
+  return {
+    x: a.x - b.x,
+    y: a.y - b.y
+  };
+}$
+
+const test16 = subtract({ x: 5, y: 50 },{ x: 10, y: 100 });
+if (test16 === {x: -5,y: -50}) {
+    console.log("test réussi");
+}
+else {
+    console.error("test échoué");
+    process.exit(1);
+}
