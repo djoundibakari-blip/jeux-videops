@@ -3,10 +3,10 @@ name: Automatisation Jeux VideoPS
 # Déclencheurs
 on:
   push:
-    branches: [ main, develop, '*' ]  # Toutes les branches
+    branches: [ main, develop, '*' ]
   pull_request:
-    branches: [ main ]  # PR vers la branche principale
-  workflow_dispatch:  # Lancement manuel
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   # Tests pour SpaceWord
@@ -37,7 +37,7 @@ jobs:
         echo "Lancement des tests pour SpaceInvaders..."
         node tests/spaceinvaders-test.js
         
-  # Vérification du style de code (Linting)
+  # Vérification du style de code
   linting:
     runs-on: ubuntu-latest
     name: Vérification Style Google
@@ -84,7 +84,7 @@ jobs:
     needs: [test-spaceword, test-spaceinvaders, linting, security-audit]
     runs-on: ubuntu-latest
     name: Déploiement Web
-    if: github.ref == 'refs/heads/main'  # Uniquement sur main
+    if: github.ref == 'refs/heads/main'
     
     permissions:
       contents: read
