@@ -4,6 +4,8 @@
   "description": "Projet de jeux vidéo rétro avec automatisation CI/CD",
   "scripts": {
     "dev": "next dev",
+    "build:spaceinvaders": "cd games/spaceinvaders && yarn install && yarn build",
+    "prebuild": "npm run build:spaceinvaders && mkdir -p public/games/spaceinvaders && cp -r games/spaceinvaders/build/. public/games/spaceinvaders/",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --ext .js,.jsx",

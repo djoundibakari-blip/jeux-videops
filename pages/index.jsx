@@ -105,7 +105,7 @@ export default function Home() {
               Défendez la Terre contre les envahisseurs extraterrestres dans ce classique intemporel.
               Utilisez votre vaisseau spatial pour détruire les vagues d&apos;ennemis.
             </p>
-            <a href="/games/spaceinvaders/src/index.html" className="play-button">Jouer</a>
+            <a href="/games/spaceinvaders/index.html" className="play-button">Jouer</a>
           </article>
 
           <article className="game-card">
