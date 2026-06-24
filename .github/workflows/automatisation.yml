@@ -165,7 +165,13 @@ jobs:
     if: github.ref == 'refs/heads/main'
 
     permissions:
-      contents: write
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Récupérer le code
@@ -186,8 +192,16 @@ jobs:
       - name: Copier les jeux dans le dossier de sortie
         run: cp -r games/spaceinvaders out/games/spaceinvaders
 
-      - name: Déployer sur la branche gh-pages
-        uses: peaceiris/actions-gh-pages@v4
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: out/
+          enablement: true
+
+      - name: Téléverser vers Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out/
+
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
