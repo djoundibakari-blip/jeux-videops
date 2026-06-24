@@ -3,18 +3,28 @@
   "version": "1.0.0",
   "description": "Projet de jeux vidéo rétro avec automatisation CI/CD",
   "scripts": {
-    "test": "node tests/spaceinvaders-test.js && node tests/spaceword-test.js && node tests/additional-unit-tests.js && node tests/functional-tests.js",
-    "lint": "eslint . --ext .js",
-    "lint:fix": "eslint . --ext .js --fix",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint . --ext .js,.jsx",
+    "lint:fix": "eslint . --ext .js,.jsx --fix",
     "audit": "npm audit",
-    "build": "echo 'Building games...' && cd games/spaceinvaders && npm run build",
-    "start": "echo 'Starting development server...'"
+    "test:spaceword": "node tests/spaceword-test.js",
+    "test:spaceinvaders": "node tests/spaceinvaders-test.js",
+    "test:functional": "node tests/spaceword-functional-test.js && node tests/spaceinvaders-functional-test.js && node tests/functional-tests.js",
+    "test": "node tests/spaceword-test.js && node tests/spaceinvaders-test.js && node tests/spaceword-functional-test.js && node tests/spaceinvaders-functional-test.js && node tests/additional-unit-tests.js && node tests/functional-tests.js"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
   },
   "devDependencies": {
     "eslint": "^8.0.0",
-    "eslint-config-google": "^0.14.0"
+    "eslint-config-google": "^0.14.0",
+    "http-server": "^14.1.1"
   },
   "engines": {
-    "node": ">=14.0.0"
+    "node": ">=18.0.0"
   }
 }

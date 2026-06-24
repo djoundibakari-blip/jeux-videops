@@ -1,112 +1,190 @@
 name: Automatisation Jeux VideoPS
 
-# Déclencheurs
 on:
   push:
-    branches: [ main, develop, '*' ]
+    branches: ['**']
   pull_request:
-    branches: [ main ]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
-  # Tests pour SpaceWord
   test-spaceword:
     runs-on: ubuntu-latest
     name: Tests SpaceWord
-    
+
     steps:
-    - name: Récupérer le code
-      uses: actions/checkout@v4
-      
-    - name: Lancer tests SpaceWord
-      run: |
-        echo "Lancement des tests pour SpaceWord..."
-        node tests/spaceword-test.js
-        
-  # Tests pour SpaceInvaders  
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Tests unitaires SpaceWord
+        run: |
+          echo "## Tests SpaceWord" >> $GITHUB_STEP_SUMMARY
+          if node tests/spaceword-test.js; then
+            echo "::notice::Tests unitaires SpaceWord: succès"
+            echo "✅ Tests unitaires: réussi" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::error::Tests unitaires SpaceWord: échec"
+            echo "❌ Tests unitaires: échoué" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
+      - name: Tests fonctionnels SpaceWord
+        run: |
+          if node tests/spaceword-functional-test.js; then
+            echo "::notice::Tests fonctionnels SpaceWord: succès"
+            echo "✅ Tests fonctionnels: réussi" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::error::Tests fonctionnels SpaceWord: échec"
+            echo "❌ Tests fonctionnels: échoué" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
   test-spaceinvaders:
     runs-on: ubuntu-latest
     name: Tests SpaceInvaders
-    
+
     steps:
-    - name: Récupérer le code
-      uses: actions/checkout@v4
-      
-    - name: Lancer tests SpaceInvaders
-      run: |
-        echo "Lancement des tests pour SpaceInvaders..."
-        node tests/spaceinvaders-test.js
-        
-  # Vérification du style de code
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Tests unitaires SpaceInvaders
+        run: |
+          echo "## Tests SpaceInvaders" >> $GITHUB_STEP_SUMMARY
+          if node tests/spaceinvaders-test.js; then
+            echo "::notice::Tests unitaires SpaceInvaders: succès"
+            echo "✅ Tests unitaires: réussi" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::error::Tests unitaires SpaceInvaders: échec"
+            echo "❌ Tests unitaires: échoué" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
+      - name: Tests fonctionnels SpaceInvaders
+        run: |
+          if node tests/spaceinvaders-functional-test.js; then
+            echo "::notice::Tests fonctionnels SpaceInvaders: succès"
+            echo "✅ Tests fonctionnels: réussi" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::error::Tests fonctionnels SpaceInvaders: échec"
+            echo "❌ Tests fonctionnels: échoué" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
+  test-additional:
+    runs-on: ubuntu-latest
+    name: Tests supplémentaires
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Tests unitaires supplémentaires
+        run: |
+          echo "## Tests supplémentaires" >> $GITHUB_STEP_SUMMARY
+          if node tests/additional-unit-tests.js; then
+            echo "::notice::Tests unitaires supplémentaires: succès"
+            echo "✅ Tests unitaires additionnels: réussi" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::error::Tests unitaires supplémentaires: échec"
+            echo "❌ Tests unitaires additionnels: échoué" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
+      - name: Tests fonctionnels généraux
+        run: |
+          if node tests/functional-tests.js; then
+            echo "::notice::Tests fonctionnels généraux: succès"
+            echo "✅ Tests fonctionnels généraux: réussi" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::error::Tests fonctionnels généraux: échec"
+            echo "❌ Tests fonctionnels généraux: échoué" >> $GITHUB_STEP_SUMMARY
+            exit 1
+          fi
+
   linting:
     runs-on: ubuntu-latest
     name: Vérification Style Google
-    
+
     steps:
-    - name: Récupérer le code
-      uses: actions/checkout@v4
-      
-    - name: Installer Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-        
-    - name: Installer ESLint
-      run: |
-        npm install eslint eslint-config-google
-        
-    - name: Vérifier style du code
-      run: |
-        echo "Vérification du style avec règles Google..."
-        npx eslint . --ext .js --config .eslintrc.js || true
-        
-  # Audit de sécurité
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Vérifier le style de code
+        run: |
+          echo "## Linting Google Style" >> $GITHUB_STEP_SUMMARY
+          if npx eslint . --ext .js; then
+            echo "::notice::Linting: code conforme au style Google"
+            echo "✅ Style Google: conforme" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::warning::Linting: des avertissements de style ont été détectés"
+            echo "⚠️ Style Google: des avertissements détectés" >> $GITHUB_STEP_SUMMARY
+          fi
+
   security-audit:
     runs-on: ubuntu-latest
     name: Audit Sécurité
-    
+
     steps:
-    - name: Récupérer le code
-      uses: actions/checkout@v4
-      
-    - name: Installer Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-        
-    - name: Audit de sécurité
-      run: |
-        echo "Vérification des failles de sécurité..."
-        npm audit --audit-level=moderate || true
-        
-  # Déploiement sur GitHub Pages
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Audit de sécurité npm
+        run: |
+          echo "## Audit de sécurité" >> $GITHUB_STEP_SUMMARY
+          npm audit --audit-level=high || true
+          if npm audit --audit-level=critical 2>/dev/null; then
+            echo "::notice::Audit: aucune vulnérabilité critique"
+            echo "✅ Aucune vulnérabilité critique détectée" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "::warning::Audit: vulnérabilités critiques détectées"
+            echo "⚠️ Vulnérabilités critiques détectées - action requise" >> $GITHUB_STEP_SUMMARY
+          fi
+
   deploy:
-    needs: [test-spaceword, test-spaceinvaders, linting, security-audit]
+    needs: [test-spaceword, test-spaceinvaders, test-additional, linting, security-audit]
     runs-on: ubuntu-latest
-    name: Déploiement Web
+    name: Déploiement GitHub Pages
     if: github.ref == 'refs/heads/main'
-    
+
     permissions:
       contents: read
       pages: write
       id-token: write
-      
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-      
+
     steps:
-    - name: Récupérer le code
-      uses: actions/checkout@v4
-      
-    - name: Configurer Pages
-      uses: actions/configure-pages@v4
-      
-    - name: Téléverser vers Pages
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: '.'
-        
-    - name: Déployer sur GitHub Pages
-      id: deployment
-      uses: actions/deploy-pages@v4
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Téléverser les fichiers vers Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

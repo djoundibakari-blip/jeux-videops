@@ -101,6 +101,11 @@ leaderboard.addScore("Bob", 1500);
 leaderboard.addScore("Charlie", 3000);
 leaderboard.addScore("Diana", 1800);
 leaderboard.addScore("Eve", 2500);
+leaderboard.addScore("Frank", 1600);
+leaderboard.addScore("Grace", 1700);
+leaderboard.addScore("Henry", 1900);
+leaderboard.addScore("Iris", 2100);
+leaderboard.addScore("Jack", 2200);
 
 const topScores = leaderboard.getTopScores(3);
 const isHighScore = leaderboard.isHighScore(1200);
