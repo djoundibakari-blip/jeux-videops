@@ -4,7 +4,7 @@
   "description": "Projet de jeux vidéo rétro avec automatisation CI/CD",
   "scripts": {
     "dev": "next dev",
-    "build:spaceinvaders": "cd games/spaceinvaders && npm install && ./node_modules/.bin/parcel build -d build --public-url ./ --no-source-maps ./src/index.html",
+    "build:spaceinvaders": "cd games/spaceinvaders && npm install --include=dev && ./node_modules/.bin/parcel build -d build --public-url ./ --no-source-maps ./src/index.html",
     "prebuild": "npm run build:spaceinvaders && mkdir -p public/games/spaceinvaders && cp -r games/spaceinvaders/build/. public/games/spaceinvaders/",
     "build": "next build",
     "start": "next start",
