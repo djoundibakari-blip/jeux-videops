@@ -182,6 +182,8 @@ jobs:
 
       - name: Builder Next.js
         run: npm run build
+        env:
+          STATIC_EXPORT: 'true'
 
       - name: Copier les jeux dans le dossier de sortie
         run: cp -r games/spaceinvaders out/games/spaceinvaders
