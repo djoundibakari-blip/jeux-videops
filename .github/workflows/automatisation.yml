@@ -177,13 +177,28 @@ jobs:
       - name: Récupérer le code
         uses: actions/checkout@v4
 
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Installer les dépendances
+        run: npm install
+
+      - name: Builder Next.js
+        run: npm run build
+
+      - name: Copier les jeux dans le dossier de sortie
+        run: cp -r games/spaceinvaders out/games/spaceinvaders
+
       - name: Configurer GitHub Pages
         uses: actions/configure-pages@v4
 
-      - name: Téléverser les fichiers vers Pages
+      - name: Téléverser vers Pages
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: out/
 
       - name: Déployer sur GitHub Pages
         id: deployment
