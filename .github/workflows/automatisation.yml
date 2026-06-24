@@ -19,7 +19,7 @@ jobs:
       - name: Tests unitaires SpaceWord
         run: |
           echo "## Tests SpaceWord" >> $GITHUB_STEP_SUMMARY
-          if node tests/spaceword-test.js; then
+          if node tests/spaceword/unit.js; then
             echo "::notice::Tests unitaires SpaceWord: succès"
             echo "✅ Tests unitaires: réussi" >> $GITHUB_STEP_SUMMARY
           else
@@ -30,7 +30,7 @@ jobs:
 
       - name: Tests fonctionnels SpaceWord
         run: |
-          if node tests/spaceword-functional-test.js; then
+          if node tests/spaceword/functional.js; then
             echo "::notice::Tests fonctionnels SpaceWord: succès"
             echo "✅ Tests fonctionnels: réussi" >> $GITHUB_STEP_SUMMARY
           else
@@ -50,7 +50,7 @@ jobs:
       - name: Tests unitaires SpaceInvaders
         run: |
           echo "## Tests SpaceInvaders" >> $GITHUB_STEP_SUMMARY
-          if node tests/spaceinvaders-test.js; then
+          if node tests/spaceinvaders/unit.js; then
             echo "::notice::Tests unitaires SpaceInvaders: succès"
             echo "✅ Tests unitaires: réussi" >> $GITHUB_STEP_SUMMARY
           else
@@ -61,7 +61,7 @@ jobs:
 
       - name: Tests fonctionnels SpaceInvaders
         run: |
-          if node tests/spaceinvaders-functional-test.js; then
+          if node tests/spaceinvaders/functional.js; then
             echo "::notice::Tests fonctionnels SpaceInvaders: succès"
             echo "✅ Tests fonctionnels: réussi" >> $GITHUB_STEP_SUMMARY
           else
@@ -81,7 +81,7 @@ jobs:
       - name: Tests unitaires supplémentaires
         run: |
           echo "## Tests supplémentaires" >> $GITHUB_STEP_SUMMARY
-          if node tests/additional-unit-tests.js; then
+          if node tests/additional.js; then
             echo "::notice::Tests unitaires supplémentaires: succès"
             echo "✅ Tests unitaires additionnels: réussi" >> $GITHUB_STEP_SUMMARY
           else
@@ -92,7 +92,7 @@ jobs:
 
       - name: Tests fonctionnels généraux
         run: |
-          if node tests/functional-tests.js; then
+          if node tests/functional.js; then
             echo "::notice::Tests fonctionnels généraux: succès"
             echo "✅ Tests fonctionnels généraux: réussi" >> $GITHUB_STEP_SUMMARY
           else

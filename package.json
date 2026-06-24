@@ -9,10 +9,10 @@
     "lint": "eslint . --ext .js,.jsx",
     "lint:fix": "eslint . --ext .js,.jsx --fix",
     "audit": "npm audit",
-    "test:spaceword": "node tests/spaceword-test.js",
-    "test:spaceinvaders": "node tests/spaceinvaders-test.js",
-    "test:functional": "node tests/spaceword-functional-test.js && node tests/spaceinvaders-functional-test.js && node tests/functional-tests.js",
-    "test": "node tests/spaceword-test.js && node tests/spaceinvaders-test.js && node tests/spaceword-functional-test.js && node tests/spaceinvaders-functional-test.js && node tests/additional-unit-tests.js && node tests/functional-tests.js"
+    "test:spaceword": "node tests/spaceword/unit.js && node tests/spaceword/functional.js",
+    "test:spaceinvaders": "node tests/spaceinvaders/unit.js && node tests/spaceinvaders/functional.js",
+    "test:functional": "node tests/functional.js",
+    "test": "node tests/spaceword/unit.js && node tests/spaceinvaders/unit.js && node tests/spaceword/functional.js && node tests/spaceinvaders/functional.js && node tests/additional.js && node tests/functional.js"
   },
   "dependencies": {
     "next": "^14.2.0",
